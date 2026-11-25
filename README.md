@@ -10,16 +10,15 @@ The project combines a **Java / Spring Boot backend**, a **React / TypeScript da
 
 ## Platform preview
 
-<<<<<<< HEAD
-The following images are **design mockups**, not screenshots of the current running application. They illustrate the direction of the DerivaX interface. The data-quality chart is from an exploratory notebook and shows why gap auditing matters.
+The interface images below are **design concepts**, not screenshots of implemented features. The data-quality plot is an exploratory result from an earlier dataset and visibly contains a substantial missing-data interval. It is shown as an example of a data-quality issue, not as validated continuous price history.
 
 | Dashboard concept | Replay concept |
 | --- | --- |
 | ![DerivaX dashboard design concept](docs/screenshots/dashboard-concept.png) | ![DerivaX replay design concept](docs/screenshots/replay-concept.png) |
 
-| Platform vision | Data-quality analysis |
+| Platform vision concept | Exploratory data-quality finding (unvalidated data) |
 | --- | --- |
-| ![DerivaX platform vision mockup](docs/screenshots/platform-vision.png) | ![EUR/USD historical price chart with a data gap](docs/screenshots/data-quality.png) |
+| ![DerivaX platform vision mockup](docs/screenshots/platform-vision.png) | ![Exploratory EUR/USD price plot showing an artificial connecting line across missing observations](docs/screenshots/data-quality.png) |
 
 ### Research, analysis and simulation concepts
 
@@ -33,20 +32,7 @@ These additional visuals illustrate **planned** DerivaX capabilities. The metric
 
 ![Concept mockup of the DerivaX Research Lab with Python notebooks, data coverage, OHLC aggregation and statistical diagnostics](docs/screenshots/research-lab-concept.png)
 
-Replace these images with real application captures as the platform evolves.
-=======
-The screenshot gallery below is ready for images captured from the running application. Add your own screenshots to `docs/screenshots/` using these filenames. The images are intentionally not represented as existing features until real captures are added.
-
-| Historical market dashboard | Market replay and candle inspection |
-| --- | --- |
-| ![Historical market dashboard](docs/screenshots/dashboard.png) | ![Market replay interface](docs/screenshots/market-replay.png) |
-
-| Data quality analysis | Research notebook results |
-| --- | --- |
-| ![Data quality analysis](docs/screenshots/data-quality.png) | ![Research notebook](docs/screenshots/research-notebook.png) |
-
-**Screenshot status:** These paths are placeholders. Until screenshots are added, GitHub will show missing images. To avoid broken images, remove this gallery temporarily or add the captures before pushing.
->>>>>>> 1e983a99b49dadfe67163a2e12e1986d8c9a4d78
+Replace the concept images with genuine application captures as the platform evolves. All performance figures and trade records depicted in concept images are illustrative.
 
 ## Current capabilities
 
@@ -191,6 +177,7 @@ flowchart LR
 
 ```text
 .
+├── docs/screenshots/             # README concept images and research visuals
 ├── frontend/                     # React dashboard
 ├── research/
 │   ├── data/                     # Data loading, audits and importers
@@ -297,18 +284,7 @@ The importer is designed to preserve the source ZIP, generate hourly candles and
 
 ## Screenshots and analysis visuals
 
-<<<<<<< HEAD
 Images live in `docs/screenshots/`. Replace the concept images with real dashboard and replay captures as those features evolve. Keep captions accurate so readers can distinguish implemented functionality from design concepts.
-=======
-To add real images to this README:
-
-1. Create `docs/screenshots/`.
-2. Capture the actual running dashboard, replay view and notebook plots.
-3. Save them as `dashboard.png`, `market-replay.png`, `data-quality.png` and `research-notebook.png`.
-4. Commit the images and update captions when the UI changes.
-
-Do not present mockups or future-feature concepts as screenshots of completed functionality. Label design concepts clearly if they are added later.
->>>>>>> 1e983a99b49dadfe67163a2e12e1986d8c9a4d78
 
 ## Data and licensing notes
 
