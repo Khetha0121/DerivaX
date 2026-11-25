@@ -1,0 +1,42 @@
+
+# Java / Maven
+target/
+*.class
+*.iml
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# React / Vite
+node_modules/
+dist/
+coverage/
+
+# Python Research Lab
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.ruff_cache/
+
+# Historical Forex datasets
+/research/datasets/raw_data/
+/research/datasets/processed/
+
+# Temporary files
+*.tmp
+*.bak
