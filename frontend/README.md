@@ -1,75 +1,162 @@
-# React + TypeScript + Vite
+# DerivaX Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Historical Forex Market Visualization and Replay Dashboard**
 
-Currently, two official plugins are available:
+The DerivaX frontend is a React and TypeScript application for exploring historical foreign-exchange data through interactive candlestick charts, market replay, and market statistics.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It is the user-interface layer of **DerivaX**, an educational quantitative finance research and virtual trading simulation project.
 
-## React Compiler
+## Current Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Historical Market Visualization
 
-## Expanding the ESLint configuration
+- Interactive Forex candlestick charts using Lightweight Charts.
+- Historical OHLC (Open, High, Low, Close) price visualization.
+- Market statistics and candle inspection.
+- Historical market data loaded from the Spring Boot backend.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Historical Market Replay
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Controls for navigating historical price data.
+- Replay functionality for examining historical market movements.
+- A dedicated replay sidebar and chart interface.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Backend Integration
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The frontend communicates with the Java Spring Boot backend through a REST API.
 
+**Historical market-data endpoint:** `GET /api/market/candles`
+
+The frontend API integration is located in `src/services/marketApi.ts`.
+
+> **Development status:** Historical visualization and replay are implemented. Strategy backtesting, risk analytics, and virtual trading are planned, not yet implemented.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interface |
+| TypeScript | Type-safe frontend development |
+| Vite | Development server and build tooling |
+| Lightweight Charts | Interactive financial charts |
+| CSS | Dashboard styling and layout |
+| REST API | Communication with the Spring Boot backend |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm compatible with `package.json`.
+- JDK 21 and Maven to run the backend.
+
+### 1. Start the Backend
+
+From the **repository root**:
+
+```powershell
+mvn spring-boot:run
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Spring Boot normally uses port `8080` unless overridden. During development, DerivaX has also been run on port `8090`. Check the frontend API configuration if the backend port differs.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Install Frontend Dependencies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open a **second terminal** at the repository root:
 
+```powershell
+cd frontend
+npm install
 ```
+
+### 3. Start the Frontend
+
+From the `frontend` directory:
+
+```powershell
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+## Project Structure
+
+```text
+frontend/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── CandlestickChart.tsx
+│   │   ├── MarketReplay.tsx
+│   │   └── ReplaySidebar.tsx
+│   ├── services/
+│   │   └── marketApi.ts
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+### Key Components
+
+- **`CandlestickChart.tsx`** renders historical Forex candlestick data.
+- **`MarketReplay.tsx`** implements historical replay functionality.
+- **`ReplaySidebar.tsx`** provides the replay sidebar interface.
+- **`marketApi.ts`** handles requests to the Spring Boot market-data API.
+- **`App.tsx`** assembles the dashboard interface.
+
+## Development Checks
+
+From the `frontend` directory:
+
+```powershell
+npm run lint
+npm run build
+```
+
+The production build output is generated in `dist/`. Run these checks before committing significant frontend changes.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    User["Researcher"] --> Dashboard["React / TypeScript Dashboard"]
+    Dashboard --> Chart["Candlestick Chart"]
+    Dashboard --> Replay["Historical Market Replay"]
+    Dashboard --> API["Frontend API Service"]
+    API --> Backend["Spring Boot REST API"]
+    Backend --> Data["Historical Forex Market Data"]
+```
+
+The Python Research Lab operates separately for historical data preparation, validation, and statistical analysis.
+
+## Planned Enhancements
+
+The following capabilities are planned and are **not currently implemented**:
+
+- Strategy backtesting and performance visualization.
+- Quantitative risk analytics and drawdown analysis.
+- Virtual trading and simulated order management.
+- Portfolio performance dashboards.
+- Research experiment visualization.
+- Improved historical data-gap indicators.
+- Integration with validated research datasets.
+
+## Data Quality Considerations
+
+The dashboard uses historical Forex demonstration datasets. These may contain missing observations, irregular time intervals, or other quality limitations.
+
+Historical data must be audited and validated before use in quantitative backtesting or performance evaluation. The Python Research Lab provides tools to support this work.
+
+## Project Scope
+
+DerivaX is an educational software engineering and quantitative research project. It is not a brokerage platform, does not execute live trades, and does not provide investment recommendations.
+
+## Main Repository
+
+For the backend, Python Research Lab, architecture diagrams, and project roadmap, see the [DerivaX GitHub repository](https://github.com/Khetha0121/DerivaX).
