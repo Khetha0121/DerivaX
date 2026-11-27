@@ -12,6 +12,23 @@ The project combines a **Java / Spring Boot backend**, a **React / TypeScript da
 
 The interface images below are **design concepts**, not screenshots of implemented features. The data-quality plot is an exploratory result from an earlier dataset and visibly contains a substantial missing-data interval. It is shown as an example of a data-quality issue, not as validated continuous price history.
 
+
+## Working Application Screenshots
+
+The screenshots below show the implemented DerivaX React dashboard using historical Forex demonstration data.
+
+### Historical Market Replay Dashboard
+
+![DerivaX historical market replay dashboard](docs/screenshots/market-replay-dashboard.png)
+
+### Candlestick Chart and Replay Controls
+
+![DerivaX candlestick chart and replay controls](docs/screenshots/market-replay-controls.png)
+
+> **Development status:** Historical market visualization and replay are implemented. Strategy backtesting, risk analytics, and virtual trading remain planned features.
+
+
+
 | Dashboard concept | Replay concept |
 | --- | --- |
 | ![DerivaX dashboard design concept](docs/screenshots/dashboard-concept.png) | ![DerivaX replay design concept](docs/screenshots/replay-concept.png) |

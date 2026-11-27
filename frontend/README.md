@@ -6,26 +6,6 @@ The DerivaX frontend is a React and TypeScript application for exploring histori
 
 It is the user-interface layer of **DerivaX**, an educational quantitative finance research and virtual trading simulation project.
 
-
-## Working Application Screenshots
-
-The screenshots below show the current DerivaX React dashboard
-running with historical Forex market data.
-
-### Historical Market Replay Dashboard
-
-![DerivaX historical market replay dashboard](docs/screenshots/market-replay-dashboard.png)
-
-### Candlestick Chart and Replay Controls
-
-![DerivaX candlestick chart and replay controls](docs/screenshots/market-replay-controls.png)
-
-> These are screenshots of the implemented application.
-> Strategy backtesting, risk analytics, and virtual trading
-> remain planned features.
-
-
-
 ## Current Features
 
 ### Historical Market Visualization
